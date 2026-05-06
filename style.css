@@ -231,21 +231,24 @@ h1 {
   font-weight: 900;
 }
 
-.sort-button.fridge {
-  border-color: #9fd4df;
+.sort-button.produce {
+  border-color: #98d59b;
+  background: #f3fff3;
+}
+
+.sort-button.meat {
+  border-color: #e7a198;
+  background: #fff4f1;
+}
+
+.sort-button.dairy {
+  border-color: #dcc68b;
+  background: #fffdf1;
 }
 
 .sort-button.freezer {
   border-color: #93c4ef;
   background: var(--ice);
-}
-
-.sort-button.room {
-  border-color: #e5c46e;
-}
-
-.sort-button.cook {
-  border-color: #df998f;
 }
 
 .sort-button:active,

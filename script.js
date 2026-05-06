@@ -1,25 +1,25 @@
 "use strict";
 
-// 食材を、家庭での保存先に仕分けるゲームです。
+// 食材を、スーパーの売り場ごとに仕分けるゲームです。
 const foods = [
-  { name: "牛乳", icon: "🥛", category: "冷蔵", hint: "飲み物" },
-  { name: "卵", icon: "🥚", category: "冷蔵", hint: "朝ごはん" },
-  { name: "ヨーグルト", icon: "🥣", category: "冷蔵", hint: "乳製品" },
-  { name: "チーズ", icon: "🧀", category: "冷蔵", hint: "乳製品" },
-  { name: "豆腐", icon: "⬜", category: "冷蔵", hint: "大豆食品" },
+  { name: "りんご", icon: "🍎", category: "青果", hint: "果物" },
+  { name: "バナナ", icon: "🍌", category: "青果", hint: "果物" },
+  { name: "じゃがいも", icon: "🥔", category: "青果", hint: "野菜" },
+  { name: "玉ねぎ", icon: "🧅", category: "青果", hint: "野菜" },
+  { name: "とうもろこし", icon: "🌽", category: "青果", hint: "野菜" },
+  { name: "牛肉", icon: "🥩", category: "肉・魚", hint: "肉" },
+  { name: "鶏肉", icon: "🍗", category: "肉・魚", hint: "肉" },
+  { name: "魚", icon: "🐟", category: "肉・魚", hint: "魚" },
+  { name: "えび", icon: "🦐", category: "肉・魚", hint: "魚介" },
+  { name: "寿司ネタ", icon: "🍣", category: "肉・魚", hint: "魚介" },
+  { name: "牛乳", icon: "🥛", category: "乳製品", hint: "ミルク" },
+  { name: "ヨーグルト", icon: "🥣", category: "乳製品", hint: "ミルク" },
+  { name: "チーズ", icon: "🧀", category: "乳製品", hint: "ミルク" },
+  { name: "バター", icon: "🧈", category: "乳製品", hint: "ミルク" },
   { name: "アイス", icon: "🍨", category: "冷凍", hint: "デザート" },
   { name: "冷凍うどん", icon: "🍜", category: "冷凍", hint: "冷凍食品" },
-  { name: "冷凍えび", icon: "🦐", category: "冷凍", hint: "シーフード" },
-  { name: "冷凍ベリー", icon: "🫐", category: "冷凍", hint: "果物" },
-  { name: "バナナ", icon: "🍌", category: "常温", hint: "果物" },
-  { name: "じゃがいも", icon: "🥔", category: "常温", hint: "根菜" },
-  { name: "玉ねぎ", icon: "🧅", category: "常温", hint: "野菜" },
-  { name: "パン", icon: "🍞", category: "常温", hint: "主食" },
-  { name: "缶詰", icon: "🥫", category: "常温", hint: "保存食" },
-  { name: "刺身", icon: "🍣", category: "すぐ調理", hint: "鮮度勝負" },
-  { name: "生肉", icon: "🥩", category: "すぐ調理", hint: "肉" },
-  { name: "生魚", icon: "🐟", category: "すぐ調理", hint: "魚" },
-  { name: "カット野菜", icon: "🥗", category: "すぐ調理", hint: "下ごしらえ済み" }
+  { name: "冷凍ピザ", icon: "🍕", category: "冷凍", hint: "冷凍食品" },
+  { name: "冷凍ベリー", icon: "🫐", category: "冷凍", hint: "冷凍食品" }
 ];
 
 const startScreen = document.querySelector("#startScreen");
@@ -178,7 +178,7 @@ function finishGame() {
   game.isPlaying = false;
 
   resultModeText.textContent = game.mode === "time" ? "タイムアタック結果" : "エンドレス結果";
-  resultTitle.textContent = game.mode === "time" ? "時間切れ" : "仕分け終了";
+  resultTitle.textContent = game.mode === "time" ? "時間切れ" : "品出し終了";
   resultScoreLabel.textContent = game.mode === "time" ? "スコア" : "正解数";
   resultScore.textContent = game.score;
   resultMaxCombo.textContent = game.maxCombo;

@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>仕分けマスター</title>
+    <title>品出しマスター</title>
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <main class="app-shell">
       <section id="startScreen" class="screen start-screen">
         <div class="logo-mark" aria-hidden="true">🥬</div>
-        <p class="kicker">食材を正しく保存しよう</p>
-        <h1>仕分けマスター</h1>
+        <p class="kicker">食材を売り場に仕分けよう</p>
+        <h1>品出しマスター</h1>
         <div class="mode-actions" aria-label="ゲームモード選択">
           <button class="primary-button" type="button" data-start-mode="time">タイムアタック</button>
           <button class="secondary-button" type="button" data-start-mode="endless">エンドレス</button>
@@ -48,30 +48,30 @@
           </div>
         </section>
 
-        <section class="sort-area" aria-label="保存先を選ぶ">
+        <section class="sort-area" aria-label="売り場を選ぶ">
           <p id="feedbackText" class="feedback" aria-live="assertive"></p>
-          <button type="button" class="sort-button fridge" data-category="冷蔵">
-            <span>冷蔵</span>
-            <small>ひんやり保存</small>
+          <button type="button" class="sort-button produce" data-category="青果">
+            <span>青果</span>
+            <small>野菜・果物</small>
+          </button>
+          <button type="button" class="sort-button meat" data-category="肉・魚">
+            <span>肉・魚</span>
+            <small>生鮮コーナー</small>
+          </button>
+          <button type="button" class="sort-button dairy" data-category="乳製品">
+            <span>乳製品</span>
+            <small>ミルク系</small>
           </button>
           <button type="button" class="sort-button freezer" data-category="冷凍">
             <span>冷凍</span>
-            <small>凍らせて保存</small>
-          </button>
-          <button type="button" class="sort-button room" data-category="常温">
-            <span>常温</span>
-            <small>棚やかごへ</small>
-          </button>
-          <button type="button" class="sort-button cook" data-category="すぐ調理">
-            <span>すぐ調理</span>
-            <small>鮮度勝負</small>
+            <small>冷凍食品</small>
           </button>
         </section>
       </section>
 
       <section id="resultScreen" class="screen result-screen is-hidden">
         <p id="resultModeText" class="kicker">タイムアタック結果</p>
-        <h2 id="resultTitle">仕分け完了</h2>
+        <h2 id="resultTitle">品出し完了</h2>
         <div class="result-list">
           <div>
             <span id="resultScoreLabel">スコア</span>
