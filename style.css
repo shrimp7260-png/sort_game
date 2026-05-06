@@ -1,0 +1,342 @@
+:root {
+  --app-height: 100vh;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --cream: #eff8ef;
+  --paper: #fffefa;
+  --ink: #213028;
+  --muted: #62756b;
+  --line: #c7ddcc;
+  --leaf: #3e9b65;
+  --leaf-dark: #287247;
+  --blue: #4b94c8;
+  --ice: #dff3ff;
+  --sun: #e4a93f;
+  --red: #d45d4c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  letter-spacing: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(100%, 480px);
+  min-height: var(--app-height);
+  margin: 0 auto;
+  background:
+    linear-gradient(180deg, rgba(62, 155, 101, 0.2), rgba(239, 248, 239, 0) 230px),
+    var(--cream);
+}
+
+.screen {
+  min-height: var(--app-height);
+  padding: max(16px, env(safe-area-inset-top, 0px)) 14px calc(18px + var(--safe-bottom));
+}
+
+.start-screen,
+.result-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.screen.is-hidden {
+  display: none;
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  border-radius: 8px;
+  background: var(--leaf);
+  font-size: 3rem;
+  box-shadow: 0 10px 0 var(--leaf-dark);
+}
+
+.kicker {
+  margin: 0;
+  color: var(--leaf-dark);
+  font-weight: 900;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: clamp(2.35rem, 11vw, 3.45rem);
+  line-height: 1.04;
+}
+
+.mode-actions {
+  display: grid;
+  gap: 12px;
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 58px;
+  border-radius: 8px;
+  font-size: 1.08rem;
+  font-weight: 950;
+  box-shadow: 0 4px 0 rgba(33, 48, 40, 0.18);
+}
+
+.primary-button {
+  background: var(--leaf);
+  color: #fff;
+}
+
+.secondary-button {
+  background: #fff;
+  border: 2px solid var(--line);
+}
+
+.game-screen {
+  display: grid;
+  grid-template-rows: auto auto minmax(190px, 1fr) auto;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.status-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.status-item {
+  min-width: 0;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  padding: 7px 4px;
+  text-align: center;
+}
+
+.status-item span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.status-item strong {
+  display: block;
+  font-size: 1.25rem;
+  line-height: 1.05;
+}
+
+.mode-text {
+  margin: 0;
+  color: var(--leaf-dark);
+  font-size: 0.84rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.food-card {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  align-items: center;
+  gap: 15px;
+  min-height: 190px;
+  border: 3px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  padding: 16px;
+  box-shadow: 0 8px 0 rgba(40, 114, 71, 0.12);
+}
+
+.food-icon {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 8px;
+  background: #e2f6e8;
+  font-size: 4.2rem;
+}
+
+.food-hint {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 900;
+}
+
+.food-card h2 {
+  margin-bottom: 0;
+  color: var(--leaf-dark);
+  font-size: clamp(2.45rem, 11vw, 3.65rem);
+  font-weight: 950;
+  line-height: 1.02;
+}
+
+.sort-area {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  padding-bottom: calc(6px + var(--safe-bottom));
+}
+
+.sort-button {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  min-height: 82px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 0 4px 0 rgba(33, 48, 40, 0.16);
+  text-align: center;
+}
+
+.sort-button span {
+  font-size: 1.35rem;
+  font-weight: 950;
+  line-height: 1;
+}
+
+.sort-button small {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.sort-button.fridge {
+  border-color: #9fd4df;
+}
+
+.sort-button.freezer {
+  border-color: #93c4ef;
+  background: var(--ice);
+}
+
+.sort-button.room {
+  border-color: #e5c46e;
+}
+
+.sort-button.cook {
+  border-color: #df998f;
+}
+
+.sort-button:active,
+.primary-button:active,
+.secondary-button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(33, 48, 40, 0.18);
+}
+
+.feedback {
+  position: absolute;
+  right: 2px;
+  top: -30px;
+  margin: 0;
+  color: var(--leaf-dark);
+  font-size: 0.9rem;
+  font-weight: 950;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.feedback.is-visible {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.feedback.is-wrong {
+  color: var(--red);
+}
+
+.result-screen h2 {
+  margin-bottom: 0;
+  font-size: 2.15rem;
+}
+
+.result-list {
+  display: grid;
+  gap: 9px;
+}
+
+.result-list div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 12px 14px;
+}
+
+.result-list span {
+  color: var(--muted);
+  font-weight: 900;
+}
+
+.result-list strong {
+  font-size: 2rem;
+}
+
+@media (max-height: 690px) {
+  .screen {
+    padding-top: 10px;
+  }
+
+  .game-screen {
+    grid-template-rows: auto auto minmax(146px, 1fr) auto;
+    gap: 7px;
+  }
+
+  .food-card {
+    grid-template-columns: 82px 1fr;
+    min-height: 146px;
+    padding: 12px;
+  }
+
+  .food-icon {
+    width: 82px;
+    height: 82px;
+    font-size: 3.2rem;
+  }
+
+  .sort-area {
+    gap: 7px;
+  }
+
+  .sort-button {
+    min-height: 66px;
+  }
+
+  .sort-button span {
+    font-size: 1.16rem;
+  }
+}
